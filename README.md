@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Diagnovate
 
-## Getting Started
+**AI clinical decision support for thyroid nodule assessment.**
+Graduation project, B.Sc. Computer Science (AI & Software Engineering), King Abdulaziz University, in collaboration with a cancer center AI research group.
 
-First, run the development server:
+Diagnovate helps physicians assess thyroid nodules by combining **ultrasound images** with **clinical and laboratory data** and turning several models' outputs into one **1–10 malignancy risk score**, with an AI-generated report the doctor can review.
+
+> This repository contains the **web application** (Next.js). The machine learning models are served by a separate backend API.
+
+## The problem
+
+Thyroid nodules are common, and deciding which ones need a biopsy relies on reading ultrasound images and lab results together. Diagnovate gives physicians a second, consistent opinion that looks at both kinds of evidence at once.
+
+## How it works
+
+1. **Ultrasound analysis:** deep learning models (DenseNet-121, EfficientNet-B4, Swin Transformer) classify the nodule image.
+2. **Clinical and lab analysis:** gradient-boosted models (CatBoost, XGBoost, Random Forest) score clinical and laboratory values such as TSH.
+3. **Fusion:** confidence-based routing and weighted ensemble voting combine the results into a single 1–10 risk score with a recommended action.
+4. **Report:** the doctor gets an AI-generated diagnostic report saved to the patient's record.
+
+## Results
+
+- **100% recall** with DenseNet-121 on ultrasound images (no malignant case missed on the test set)
+- **97% accuracy** with CatBoost on laboratory data
+
+## Features
+
+- **AI diagnosis:** image-only, lab-only, or combined automatic mode
+- **Image enhancement** for ultrasound scans before analysis
+- **Patient management** and case history per patient
+- **Reports:** generate, search, and review diagnostic reports
+- **Security:** role-based access control (doctor / admin), admin approval for new accounts, email and phone verification, two-factor authentication, and automatic logout after inactivity
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript, Material UI, Tailwind CSS |
+| ML models | PyTorch (DenseNet-121, EfficientNet-B4, Swin Transformer), CatBoost, XGBoost, Random Forest |
+| Backend & data | REST API, Supabase |
+| Deployment | Vercel (frontend), Railway (backend) |
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## My role
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I was the **project leader**: I coordinated the team's tasks and milestones, led technical decisions on the model and system design, and owned delivery of the final platform.
 
-## Learn More
+## Disclaimer
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Diagnovate is an academic research project and is **not** a certified medical device. It is meant to support, not replace, a physician's judgment.
